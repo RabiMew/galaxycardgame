@@ -4351,10 +4351,13 @@ void DuelClient::SendResponse() {
 		mainGame->dField.limbo_temp.clear();
 		break;
 	}
-	case MSG_SELECT_CHAIN: {
-		mainGame->dField.ClearChainSelect();
-		break;
-	}
+        case MSG_SELECT_CHAIN: {
+                mainGame->dField.ClearChainSelect();
+                for (auto cit = mainGame->dField.limbo_temp.begin(); cit != mainGame->dField.limbo_temp.end(); ++cit)
+                        delete *cit;
+                mainGame->dField.limbo_temp.clear();
+                break;
+        }
 	case MSG_CONFIRM_CARDS: {
 		for (auto cit = mainGame->dField.limbo_temp.begin(); cit != mainGame->dField.limbo_temp.end(); ++cit)
 			delete *cit;

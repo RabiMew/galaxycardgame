@@ -31,8 +31,11 @@ public:
 	std::vector<ClientCard*> szone[2];
 	std::vector<ClientCard*> grave[2];
 	std::vector<ClientCard*> remove[2];
-	std::vector<ClientCard*> extra[2];
-	std::vector<ClientCard*> limbo_temp;
+        std::vector<ClientCard*> extra[2];
+        // Holds temporary, synthetic ClientCard instances created to stand in for
+        // missing data (for example, during fallback UI flows) so clearing it is
+        // always safe and does not affect real duel objects.
+        std::vector<ClientCard*> limbo_temp;
 	std::set<ClientCard*> overlay_cards;
 
 	std::vector<ClientCard*> summonable_cards;
