@@ -1912,6 +1912,7 @@ bool DuelClient::ClientAnalyze(unsigned char* msg, int len) {
 		mainGame->dField.chain_forced = false;
 		mainGame->dField.activatable_cards.clear();
 		mainGame->dField.activatable_descs.clear();
+		mainGame->dField.activatable_indices.clear();
 		mainGame->dField.conti_cards.clear();
 		for (int i = 0; i < count; ++i) {
 			int flag = BufferIO::Read<uint8_t>(pbuf);
@@ -1926,6 +1927,7 @@ bool DuelClient::ClientAnalyze(unsigned char* msg, int len) {
 			pcard = mainGame->dField.GetCard(c, l, s, ss);
 			mainGame->dField.activatable_cards.push_back(pcard);
 			mainGame->dField.activatable_descs.push_back(std::make_pair(desc, flag));
+			mainGame->dField.activatable_indices.push_back(i);
 			pcard->is_selected = false;
 			if(forced) {
 				mainGame->dField.chain_forced = true;
@@ -1967,7 +1969,10 @@ bool DuelClient::ClientAnalyze(unsigned char* msg, int len) {
 			for(size_t i = 0; i < mainGame->dField.activatable_descs.size();++i) {
 				auto it = mainGame->dField.activatable_descs[i];
 				if(it.second >> 8) {
-					SetResponseI((int)i);
+					if(i < mainGame->dField.activatable_indices.size())
+						SetResponseI(mainGame->dField.activatable_indices[i]);
+					else
+						SetResponseI((int)i);
 					break;
 				}
 			}
