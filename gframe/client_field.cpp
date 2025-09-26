@@ -100,6 +100,7 @@ void ClientField::Clear() {
 	player_desc_hints[1].clear();
 	chains.clear();
 	activatable_cards.clear();
+	activatable_indices.clear();
 	summonable_cards.clear();
 	spsummonable_cards.clear();
 	msetable_cards.clear();
@@ -416,6 +417,7 @@ void ClientField::ClearChainSelect() {
 		(*cit)->is_selectable = false;
 		(*cit)->is_selected = false;
 	}
+	activatable_indices.clear();
 	for(int i = 0; i < 2; ++i) {
 		deck_act[i] = false;
 		extra_act[i] = false;
